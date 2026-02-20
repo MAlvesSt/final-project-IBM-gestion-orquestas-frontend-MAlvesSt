@@ -21,7 +21,8 @@ jobs:
 
       - name: Instalar y Build
         run: |
-          npm install
+          npm install --legacy-peer-deps
+          export NODE_OPTIONS=--openssl-legacy-provider
           npm run build
 
       - name: Configurar credenciales AWS
