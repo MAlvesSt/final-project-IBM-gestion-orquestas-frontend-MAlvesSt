@@ -5,7 +5,7 @@ FROM node:16-alpine AS build
 WORKDIR /app
 COPY package*.json ./
 # Optimización: instala dependencias antes
-RUN npm install
+RUN npm install --legacy-peer-deps
 COPY . .
 # Genera los archivos de producción
 RUN npm run build
