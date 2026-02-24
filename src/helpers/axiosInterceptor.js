@@ -28,6 +28,9 @@ axios.interceptors.response.use((response) =>
   }
 );
 
+// Esto hace que axios use la IP/Dominio actual del navegador + /api
+axios.defaults.baseURL = window.location.origin + '/api';
+
 // axios.defaults.baseURL = "http://backend:8080";
 // axios.defaults.baseURL = "http://malves-backend-deployment:8080";
 
