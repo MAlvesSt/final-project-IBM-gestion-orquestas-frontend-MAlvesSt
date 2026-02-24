@@ -29,6 +29,6 @@ axios.interceptors.response.use((response) =>
 );
 
 // axios.defaults.baseURL = "http://backend:8080";
-axios.defaults.baseURL = "http://malves-backend-deployment:8080";
+// axios.defaults.baseURL = "http://malves-backend-deployment:8080";
 
 export default axios;
