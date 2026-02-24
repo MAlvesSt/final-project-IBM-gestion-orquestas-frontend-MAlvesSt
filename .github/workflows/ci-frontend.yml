@@ -4,7 +4,12 @@ on:
   push:
     branches: [ "main" ]
   workflow_dispatch:
-
+    inputs:
+      deploy_action:
+        description: 'Lanzar el deploy automático después del push'
+        required: true
+        default: true
+        type: boolean
 
 jobs:
   build-and-push:
@@ -47,6 +52,7 @@ jobs:
           docker push ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/${{ secrets.ECR_REPOSITORY }}:latest
 
       - name: Trigger Helm Deployment en repo Proyecto
+        if: ${{ github.event.inputs.deploy_action == 'true' }}
         run: |
           curl -X POST \
           -H "Authorization: token ${{ secrets.PAT_TOKEN }}" \
