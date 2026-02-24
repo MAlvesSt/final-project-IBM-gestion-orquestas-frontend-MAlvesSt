@@ -14,6 +14,8 @@ RUN npm run build
 FROM nginx:stable-alpine
 # Copiamos el build estático a la carpeta Nginx por defecto
 COPY --from=build /app/dist /usr/share/nginx/html
+# Copiamos la configuración personalizada de Nginx
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Exponemos el puerto 80 para servir la aplicación
 EXPOSE 80
 # Comando para ejecutar Nginx 
